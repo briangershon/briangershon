@@ -7,16 +7,16 @@ My most recent code contributions, limited to 20 repositories, or [view all my P
 <tr>
         <td width="
         70%">
-          <strong>briangershon/workflow-with-agents</strong>
+          <strong>briangershon/agent-workspace</strong>
         </td>
-        <td width="30%"><a href="https://github.com/briangershon/workflow-with-agents/pulls?q=is%3Apr+is%3Aclosed+author%3Abriangershon">3 PRs</a></td>
+        <td width="30%"><a href="https://github.com/briangershon/agent-workspace/pulls?q=is%3Apr+is%3Aclosed+author%3Abriangershon">10 PRs</a></td>
       </tr>
 <tr>
         <td width="
         70%">
-          <strong>briangershon/agent-workspace</strong>
+          <strong>briangershon/workflow-with-agents</strong>
         </td>
-        <td width="30%"><a href="https://github.com/briangershon/agent-workspace/pulls?q=is%3Apr+is%3Aclosed+author%3Abriangershon">9 PRs</a></td>
+        <td width="30%"><a href="https://github.com/briangershon/workflow-with-agents/pulls?q=is%3Apr+is%3Aclosed+author%3Abriangershon">3 PRs</a></td>
       </tr>
 <tr>
         <td width="
