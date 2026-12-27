@@ -109,38 +109,52 @@ async function generateActiveRepos() {
     }
   );
 
-  const items = data;
-
-  const repos = {};
-  items.forEach((pr) => {
-    // console.log('PR', pr);
-    const key = pr.html_url.split("/pull")[0];
-    if (key in repos) {
-      repos[key]++;
-    } else {
-      repos[key] = 1;
+  const repos = new Map();
+  for (const pr of data) {
+    const url = pr.html_url.split("/pull/")[0];
+    if (!repos.has(url)) {
+      repos.set(url, { url, id: pr.node_id, count: 0 });
     }
-  });
+    repos.get(url).count++;
+  }
 
-  const repoSummary = Object.entries(repos).slice(0, 20);
+  // Resolve one PR per displayed repository in a single request.
+  const summary = Array.from(repos.values()).slice(0, 20);
+  let nodes = [];
+  if (summary.length) {
+    try {
+      const result = await octokit.graphql(
+        `query ($ids: [ID!]!) {
+          nodes(ids: $ids) {
+            ... on PullRequest { repository { description } }
+          }
+        }`,
+        { ids: summary.map((repo) => repo.id) }
+      );
+      nodes = result.nodes;
+    } catch (error) {
+      // A repository may have become inaccessible since the search.
+      console.warn("Could not load all repository descriptions:", error.message);
+      nodes = error.data?.nodes ?? [];
+    }
+  }
 
-  const results = [];
-  repoSummary.forEach((repo) => {
-    const repoSplit = repo[0].split("/");
-    const shortName = `${repoSplit[3]}/${repoSplit[4]}`;
-    results.push(
-      `<tr>
-        <td width="
-        70%">
-          <strong>${shortName}</strong>
+  const results = summary.map(({ url, count }, index) => {
+    const shortName = new URL(url).pathname.slice(1);
+    const description = nodes[index]?.repository?.description;
+    const text = description
+      ? "<br>" +
+        description
+          .replaceAll("&", "&amp;")
+          .replaceAll("<", "&lt;")
+          .replaceAll(">", "&gt;")
+      : "";
+    return `<tr>
+        <td width="70%">
+          <strong>${shortName}</strong>${text}
         </td>
-        <td width="30%"><a href="${
-          repo[0]
-        }/pulls?q=is%3Apr+is%3Aclosed+author%3Abriangershon">${repo[1]} PR${
-        repo[1] > 1 ? "s" : ""
-      }</a></td>
-      </tr>`
-    );
+        <td width="30%"><a href="${url}/pulls?q=is%3Apr+is%3Aclosed+author%3Abriangershon">${count} PR${count > 1 ? "s" : ""}</a></td>
+      </tr>`;
   });
 
   return `
