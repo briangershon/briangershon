@@ -7,6 +7,13 @@ My most recent code contributions, limited to 20 repositories, or [view all my P
 <tr>
         <td width="
         70%">
+          <strong>briangershon/esp32-art-show</strong>
+        </td>
+        <td width="30%"><a href="https://github.com/briangershon/esp32-art-show/pulls?q=is%3Apr+is%3Aclosed+author%3Abriangershon">1 PR</a></td>
+      </tr>
+<tr>
+        <td width="
+        70%">
           <strong>briangershon/esp32-flap-clock</strong>
         </td>
         <td width="30%"><a href="https://github.com/briangershon/esp32-flap-clock/pulls?q=is%3Apr+is%3Aclosed+author%3Abriangershon">1 PR</a></td>
@@ -136,13 +143,6 @@ My most recent code contributions, limited to 20 repositories, or [view all my P
           <strong>briangershon/npm-package-minimal</strong>
         </td>
         <td width="30%"><a href="https://github.com/briangershon/npm-package-minimal/pulls?q=is%3Apr+is%3Aclosed+author%3Abriangershon">5 PRs</a></td>
-      </tr>
-<tr>
-        <td width="
-        70%">
-          <strong>briangershon/npm-package-minimal-test</strong>
-        </td>
-        <td width="30%"><a href="https://github.com/briangershon/npm-package-minimal-test/pulls?q=is%3Apr+is%3Aclosed+author%3Abriangershon">1 PR</a></td>
       </tr>
 </table>
 
